@@ -6,14 +6,18 @@ from pathlib import Path
 
 
 def text():
-    return "Ayeeye"
+    value = "Ayeeye"
+    if not 1 <= len(value) <= 30 or value.isspace():
+        raise ValueError("text must contain 1..30 non-whitespace characters")
+    return value
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", default="/output/entry.txt")
     args = parser.parse_args()
-    Path(args.out).write_text(text(), encoding="utf-8")
+    value = text()
+    Path(args.out).write_text(value, encoding="utf-8")
 
 
 if __name__ == "__main__":
